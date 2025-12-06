@@ -295,7 +295,7 @@ require('lazy').setup({
     priority = 1000,
     opts = {},
     config = function()
-      vim.cmd 'silent colorscheme dracula'
+      --vim.cmd 'silent colorscheme dracula'
       --vim.cmd 'hi StatusLine ctermfg = 179 ctermbg = black' -- LightGoldenRod2 Black
       --vim.cmd 'hi StatusLineNC ctermfg = red ctermbg = black '
     end,
@@ -960,7 +960,7 @@ require('lazy').setup({
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
       -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      -- vim.cmd.colorscheme 'tokyonight-night'
+      vim.cmd.colorscheme 'tokyonight-moon'
     end,
   },
 
@@ -1077,6 +1077,11 @@ require('lazy').setup({
     },
   },
 })
+
+-- vim.cmd.nnoremap('gko', 'LspClangSwitchSourceHeader')
+vim.keymap.set('n', 'gko', function()
+  vim.cmd 'LspClangdSwitchSourceHeader'
+end, { desc = 'LSP: ' .. 'Switch Source/Header' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
