@@ -126,7 +126,7 @@ vim.o.autoindent = true
 vim.o.smartindent = true
 
 -- Autotab
-vim.o.expandtab = true
+vim.o.expandtab = true -- Use spaces instead of <Tab>
 vim.o.tabstop = 4 -- How many spaces a <Tab> counts for
 vim.o.shiftwidth = 2 -- How many spaces to use for (auto)indent
 
@@ -202,6 +202,9 @@ vim.o.foldenable = false
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
+-- Quickly exit Insert mode back to Normal mode
+vim.keymap.set('i', '<C-j><C-k>', '<Esc>', { desc = 'Exit from Insert mode to Normal Mode' })
+
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
@@ -222,6 +225,10 @@ vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
 vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
 vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
 vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+
+-- Keybindings for quick VIMRC edits.
+vim.keymap.set('n', '<leader>ev', ':vsplit $MYVIMRC<cr>', { desc = '[E]dit my [v]imrc file' })
+vim.keymap.set('n', '<leader>sv', ':source $MYVIMRC<cr>', { desc = '[S]ource my [v]imrc file' })
 
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows
