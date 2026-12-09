@@ -130,7 +130,7 @@ do
   vim.o.breakindent = true
   vim.o.autoindent = true -- Automatically inherits the indentation from the previous line
   vim.o.smartindent = true -- Indent in an intelligent way (ex. when optening a scope in the C programming language)
-  
+
   -- Autotab
   vim.o.expandtab = true -- Use spaces instead of <Tab>
   vim.o.tabstop = 4 -- How many spaces a <Tab> counts for
@@ -554,6 +554,7 @@ do
     gh 'nvim-lua/plenary.nvim',
     gh 'nvim-telescope/telescope.nvim',
     gh 'nvim-telescope/telescope-ui-select.nvim',
+    gh 'nvim-telescope/telescope-file-browser.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
@@ -579,6 +580,7 @@ do
   -- Enable Telescope extensions if they are installed
   pcall(require('telescope').load_extension, 'fzf')
   pcall(require('telescope').load_extension, 'ui-select')
+  pcall(require('telescope').load_extension, 'file_browser')
 
   -- See `:help telescope.builtin`
   local builtin = require 'telescope.builtin'
@@ -593,6 +595,7 @@ do
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
   vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
   vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+  vim.keymap.set('n', '<leader>fb', function() require('telescope').extensions.file_browser.file_browser() end)
 
   -- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
   -- If you later switch picker plugins, this is where to update these mappings.
@@ -1070,7 +1073,6 @@ do
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
 end
-
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
