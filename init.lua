@@ -99,13 +99,15 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
   --  For more options, you can see `:help option-list`
 
+  vim.o.encoding = 'utf-8'
+  vim.o.incsearch = true
   -- Make line numbers default
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
@@ -126,6 +128,25 @@ do
 
   -- Enable break indent
   vim.o.breakindent = true
+  vim.o.autoindent = true -- Automatically inherits the indentation from the previous line
+  vim.o.smartindent = true -- Indent in an intelligent way (ex. when optening a scope in the C programming language)
+  
+  -- Autotab
+  vim.o.expandtab = true -- Use spaces instead of <Tab>
+  vim.o.tabstop = 4 -- How many spaces a <Tab> counts for
+  vim.o.shiftwidth = 2 -- How many spaces to use for (auto)indent
+
+  ---- Limit lines to 100 characters.
+  ---- This can be triggered with manual formatting `gq`
+  do
+    local desired_wrap = 100
+    local tmp_wrapmargin = vim.o.columns - desired_wrap
+    if tmp_wrapmargin > 0 then
+      vim.o.wrapmargin = tmp_wrapmargin
+    else
+      vim.o.wrapmargin = 0
+    end
+  end
 
   -- Enable undo/redo changes even after closing and reopening a file
   vim.o.undofile = true
@@ -180,6 +201,13 @@ end
 do
   -- [[ Basic Keymaps ]]
   --  See `:help vim.keymap.set()`
+
+  -- Quickly exit Insert mode back to Normal mode
+  vim.keymap.set('i', '<C-j><C-k>', '<Esc>', { desc = 'Exit from Insert mode to Normal Mode' })
+
+  -- Keybindings for quick VIMRC edits.
+  vim.keymap.set('n', '<leader>ev', ':vsplit $MYVIMRC<cr>', { desc = '[E]dit my [v]imrc file' })
+  vim.keymap.set('n', '<leader>sv', ':source $MYVIMRC<cr>', { desc = '[S]ource my [v]imrc file' })
 
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
@@ -249,7 +277,7 @@ do
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   })
 end
 
@@ -430,6 +458,8 @@ do
       comments = { italic = false }, -- Disable italics in comments
     },
   }
+
+  vim.pack.add { gh 'dracula/vim' }
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
@@ -718,6 +748,12 @@ do
         })
       end
 
+      -- Clangd: Add ability to switch between source and header
+      -- TODO: Add check for clangd.
+      --[[
+        vim.keymap.set('n', 'gko', function() vim.cmd 'LspClangdSwitchSourceHeader' end, { desc = 'LSP: ' .. 'Switch Source/Header' })
+      ]]--
+
       -- The following code creates a keymap to toggle inlay hints in your
       -- code, if the language server you are using supports them
       --
@@ -965,8 +1001,8 @@ do
 
     -- Enable treesitter based folds
     -- For more info on folds see `:help folds`
-    -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    -- vim.wo.foldmethod = 'expr'
+    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    vim.wo.foldmethod = 'expr'
 
     -- Check if treesitter indentation is available for this language, and if so enable it
     -- in case there is no indent query, the indentexpr will fallback to the vim's built in one
