@@ -1071,10 +1071,6 @@ do
   -- require 'custom.plugins.git'
 end
 
--- vim.cmd.nnoremap('gko', 'LspClangSwitchSourceHeader')
-vim.keymap.set('n', 'gko', function()
-  vim.cmd 'LspClangdSwitchSourceHeader'
-end, { desc = 'LSP: ' .. 'Switch Source/Header' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
