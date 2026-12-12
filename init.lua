@@ -138,7 +138,9 @@ do
 
   ---- Limit lines to 100 characters.
   ---- This can be triggered with manual formatting `gq`
-  do
+  --TODO: Replace with a buffer-scoped autocommand
+ 
+--[[  do
     local desired_wrap = 100
     local tmp_wrapmargin = vim.o.columns - desired_wrap
     if tmp_wrapmargin > 0 then
@@ -147,6 +149,7 @@ do
       vim.o.wrapmargin = 0
     end
   end
+--]]
 
   -- Enable undo/redo changes even after closing and reopening a file
   vim.o.undofile = true
